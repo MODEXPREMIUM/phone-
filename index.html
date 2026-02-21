@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PhoneHub Pro | Book Your Next Phone</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="logo">PhoneHub Pro</div>
+      <nav class="nav">
+        <a href="#inventory">Inventory</a>
+        <a href="#booking">Book Online</a>
+        <a href="#contact">Contact Owner</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <p class="eyebrow">Trusted Mobile Booking Platform</p>
+        <h1>Compare phones, check prices, and book instantly with EMI support.</h1>
+        <p class="subtext">Browse branded smartphones with transparent pricing. Reserve online in minutes and choose a comfortable monthly EMI plan.</p>
+        <a class="primary-btn" href="#inventory">Explore Phones</a>
+      </div>
+      <div class="hero-right">
+        <div class="phone-stage" aria-hidden="true">
+          <div class="orb orb-one"></div>
+          <div class="orb orb-two"></div>
+          <div class="hero-phone hero-phone-back">
+            <div class="hero-screen"></div>
+          </div>
+          <div class="hero-phone hero-phone-front">
+            <div class="hero-notch"></div>
+            <div class="hero-screen">
+              <p>PhoneHub Pro</p>
+              <span>Book flagship phones in minutes</span>
+            </div>
+          </div>
+        </div>
+        <div class="stats-card">
+          <h3>Live Inventory Snapshot</h3>
+          <div class="stats">
+            <div>
+              <p id="brandCount">0</p>
+              <span>Brands</span>
+            </div>
+            <div>
+              <p id="modelCount">0</p>
+              <span>Models</span>
+            </div>
+            <div>
+              <p id="avgPrice">₹0</p>
+              <span>Average Price</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <section id="inventory" class="section container">
+      <div class="section-head">
+        <div>
+          <h2>Phone Brands & Prices</h2>
+          <p>Tap any phone to open a 360 degree 3D view in a new tab with price and full details.</p>
+        </div>
+        <div class="filters">
+          <input id="searchInput" type="text" placeholder="Search model..." />
+          <select id="brandFilter">
+            <option value="all">All Brands</option>
+          </select>
+        </div>
+      </div>
+      <div id="productGrid" class="product-grid"></div>
+    </section>
+
+    <section id="booking" class="section section-soft">
+      <div class="container booking-layout">
+        <div>
+          <h2>Book Online</h2>
+          <p>Select your phone and complete booking details. EMI starts from flexible tenure plans.</p>
+          <div class="benefits">
+            <span>Instant booking confirmation</span>
+            <span>Secure data capture</span>
+            <span>Flexible EMI (3-24 months)</span>
+          </div>
+        </div>
+        <div class="booking-widget">
+          <h3>Quick Booking</h3>
+          <p>Choose a product from inventory and click <strong>Book Now</strong>.</p>
+          <div id="selectedProductSummary" class="selection-placeholder">No phone selected yet.</div>
+          <button id="openBookingBtn" class="primary-btn" type="button">Open Booking Form</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section container">
+      <div class="section-head">
+        <div>
+          <h2>Contact Owner</h2>
+          <p>Need custom offers or bulk bookings? Reach out directly.</p>
+        </div>
+      </div>
+      <div class="contact-grid">
+        <div class="owner-card">
+          <h3>Rahul Mehta</h3>
+          <p>Owner, PhoneHub Pro</p>
+          <ul>
+            <li><strong>Call:</strong> +91 98765 43210</li>
+            <li><strong>Email:</strong> owner@phonehubpro.demo</li>
+            <li><strong>WhatsApp:</strong> wa.me/919876543210</li>
+            <li><strong>Store:</strong> MG Road, Bengaluru</li>
+          </ul>
+        </div>
+        <form class="contact-form" id="contactForm">
+          <label for="contactName">Your Name</label>
+          <input id="contactName" required type="text" />
+          <label for="contactPhone">Phone Number</label>
+          <input id="contactPhone" required type="tel" />
+          <label for="contactMessage">Message</label>
+          <textarea id="contactMessage" rows="4" placeholder="I want to book 3 phones for office use..." required></textarea>
+          <button class="primary-btn" type="submit">Send Inquiry</button>
+          <p id="contactStatus" class="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <div id="bookingModal" class="modal hidden" aria-hidden="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3>Phone Booking Form</h3>
+        <button id="closeModalBtn" class="icon-btn" type="button" aria-label="Close">×</button>
+      </div>
+      <form id="bookingForm">
+        <label for="customerName">Full Name</label>
+        <input id="customerName" type="text" required />
+
+        <label for="customerPhone">Mobile Number</label>
+        <input id="customerPhone" type="tel" required />
+
+        <label for="customerEmail">Email</label>
+        <input id="customerEmail" type="email" required />
+
+        <label for="customerCity">City</label>
+        <input id="customerCity" type="text" required />
+
+        <label for="selectedProduct">Selected Phone</label>
+        <select id="selectedProduct" required></select>
+
+        <fieldset class="payment-options">
+          <legend>Payment Type</legend>
+          <label><input type="radio" name="paymentType" value="full" checked /> Full Payment</label>
+          <label><input type="radio" name="paymentType" value="emi" /> EMI</label>
+        </fieldset>
+
+        <div id="emiFields" class="emi-fields hidden">
+          <label for="downPayment">Down Payment (₹)</label>
+          <input id="downPayment" type="number" min="0" step="500" />
+
+          <label for="emiMonths">EMI Tenure</label>
+          <select id="emiMonths">
+            <option value="3">3 months</option>
+            <option value="6">6 months</option>
+            <option value="9">9 months</option>
+            <option value="12" selected>12 months</option>
+            <option value="18">18 months</option>
+            <option value="24">24 months</option>
+          </select>
+
+          <p class="emi-result">Estimated EMI: <strong id="emiResult">₹0 / month</strong></p>
+        </div>
+
+        <button class="primary-btn full" type="submit">Confirm Booking</button>
+        <p id="bookingStatus" class="status"></p>
+      </form>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <p>© 2026 PhoneHub Pro. Demo booking platform for portfolio and prototype use.</p>
+    </div>
+  </footer>
+
+  <script src="products-data.js"></script>
+  <script src="phone-themes.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

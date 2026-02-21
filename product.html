@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PhoneHub Pro | 360 Phone Details</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="product.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="index.html" class="back-link">← Back to Catalog</a>
+      <div class="logo">PhoneHub Pro</div>
+    </div>
+  </header>
+
+  <main class="container page">
+    <section id="notFound" class="not-found hidden">
+      <h1>Phone not found</h1>
+      <p>The selected model is not available. Go back to inventory and choose another phone.</p>
+      <a href="index.html" class="primary-btn">Open Inventory</a>
+    </section>
+
+    <section id="detailContent" class="detail-layout hidden">
+      <article class="viewer-panel">
+        <p class="eyebrow">360 Interactive Preview</p>
+        <div id="viewerStage" class="viewer-stage" aria-label="3D phone viewer">
+          <div id="viewerPhone" class="viewer-phone">
+            <div class="viewer-side side-left"></div>
+            <div class="viewer-side side-right"></div>
+            <div class="viewer-side side-top"></div>
+            <div class="viewer-side side-bottom"></div>
+
+            <div class="viewer-face front" id="viewerFront">
+              <div class="viewer-notch"></div>
+              <div class="viewer-screen" id="viewerScreen">
+                <div class="viewer-status">
+                  <span>9:41</span>
+                  <span>5G 100%</span>
+                </div>
+                <div class="viewer-orb orb-left"></div>
+                <div class="viewer-orb orb-right"></div>
+                <div id="viewerChip" class="viewer-chip">PhoneHub</div>
+                <div class="viewer-apps">
+                  <span></span><span></span><span></span><span></span>
+                  <span></span><span></span><span></span><span></span>
+                </div>
+                <div class="viewer-dock">
+                  <span></span><span></span><span></span><span></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="viewer-face back" id="viewerBack">
+              <div class="camera-cluster">
+                <span></span>
+                <span></span>
+                <span></span>
+              </div>
+              <p id="brandStamp"></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="viewer-controls">
+          <label for="rotationRange">Rotation</label>
+          <input id="rotationRange" type="range" min="0" max="360" value="0" />
+          <div class="controls-row">
+            <button id="autoRotateBtn" class="ghost-btn" type="button">Pause Auto Rotate</button>
+            <span>Angle: <strong id="angleValue">0°</strong></span>
+          </div>
+          <p class="hint">Drag on the phone to rotate 360°. Tap and move left/right.</p>
+        </div>
+      </article>
+
+      <article class="info-panel">
+        <p id="productBrand" class="brand-line"></p>
+        <h1 id="productName"></h1>
+        <p id="productPrice" class="price"></p>
+        <p id="productSummary" class="summary"></p>
+
+        <div class="meta-grid">
+          <div><span>Display</span><strong id="metaDisplay"></strong></div>
+          <div><span>Chipset</span><strong id="metaChipset"></strong></div>
+          <div><span>Storage</span><strong id="metaStorage"></strong></div>
+          <div><span>Camera</span><strong id="metaCamera"></strong></div>
+          <div><span>Battery</span><strong id="metaBattery"></strong></div>
+          <div><span>Launch</span><strong id="metaLaunch"></strong></div>
+        </div>
+
+        <div class="cost-box">
+          <p>Total Cost</p>
+          <h3 id="costValue"></h3>
+          <small id="emiPreview"></small>
+        </div>
+
+        <div class="cta-row">
+          <a id="bookNowLink" class="primary-btn" href="#">Book This Phone</a>
+          <a id="sourceLink" class="ghost-btn" target="_blank" rel="noopener">Reference Specs</a>
+        </div>
+
+        <div class="about-app">
+          <h3>About This Booking App</h3>
+          <p>PhoneHub Pro lets clients compare phones, check live pricing, choose EMI plans, and submit booking requests online in a single workflow.</p>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <script src="products-data.js"></script>
+  <script src="phone-themes.js"></script>
+  <script src="product.js"></script>
+</body>
+</html>
